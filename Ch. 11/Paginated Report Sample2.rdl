@@ -1,0 +1,272 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>95c48c50-7bc2-49b8-8d58-e27b55386176</rd:ReportID>
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>PBIRB</am:Name>
+      <am:Version>15.7.1819.28</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>PBIRB</am:Name>
+      <am:Version>15.7.1819.28</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2026-07-25T21:24:46.0142161Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="PowerQuery">
+      <rd:SecurityType>None</rd:SecurityType>
+      <ConnectionProperties>
+        <DataProvider>PQO</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:DataSourceID>313c9a39-015b-405a-af90-f163924cc524</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="Product">
+      <Query>
+        <DataSourceName>PowerQuery</DataSourceName>
+        <CommandText>{"QueryName":"BI vDim_Product","MashupDocument":"section Section1;\r\nshared #\"BI vDim_ProductCategory\" = let\r\n  Source = Sql.Database(\"JUPITER\", \"AdventureWorksDW\"),\r\n  #\"Navigation 1\" = Source{[Schema = \"BI\", Item = \"vDim_ProductCategory\"]}[Data]\r\nin\r\n  #\"Navigation 1\";\r\nshared #\"BI vDim_Promotion\" = let\r\n  Source = Sql.Database(\"JUPITER\", \"AdventureWorksDW\"),\r\n  #\"Navigation 1\" = Source{[Schema = \"BI\", Item = \"vDim_Promotion\"]}[Data]\r\nin\r\n  #\"Navigation 1\";\r\nshared #\"BI vDim_Product\" = let\r\n  Source = Sql.Database(\"JUPITER\", \"AdventureWorksDW\"),\r\n  #\"Navigation 1\" = Source{[Schema = \"BI\", Item = \"vDim_Product\"]}[Data]\r\nin\r\n  #\"Navigation 1\";\r\n","ConnectionOverrides":[{"Path":"JUPITER;AdventureWorksDW","Kind":"SQL","Provider":"DmtsFabric","AuthenticationKind":null,"EnvironmentName":null,"ApiName":null,"ConnectionName":"{\"ClusterId\":\"2211cae3-f8e2-431f-b708-81baa2dd3a79\",\"DatasourceId\":\"6bf291ce-a371-4d2a-b699-640769940a01\"}","PrivacyGroup":"Organizational","CredentialDetails":{},"Audience":null,"ConnectionParameters":{}}],"GatewayObjectId":"2211cae3-f8e2-431f-b708-81baa2dd3a79","ParameterDefinitions":[]}</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="ProductKey">
+          <DataField>Product Key</DataField>
+        </Field>
+        <Field Name="ProductClass">
+          <DataField>Product Class</DataField>
+        </Field>
+        <Field Name="ProductColor">
+          <DataField>Product Color</DataField>
+        </Field>
+        <Field Name="ProductDaystoManufacture">
+          <DataField>Product Days to Manufacture</DataField>
+        </Field>
+        <Field Name="ProductDealerPrice">
+          <DataField>Product Dealer Price</DataField>
+        </Field>
+        <Field Name="ProductStartDate">
+          <DataField>Product Start Date</DataField>
+        </Field>
+        <Field Name="ProductEndDate">
+          <DataField>Product End Date</DataField>
+        </Field>
+        <Field Name="ProductDescription">
+          <DataField>Product Description</DataField>
+        </Field>
+        <Field Name="ProductName">
+          <DataField>Product Name</DataField>
+        </Field>
+        <Field Name="ProductFinishedGoodsIndicator">
+          <DataField>Product Finished Goods Indicator</DataField>
+        </Field>
+        <Field Name="ProductListPrice">
+          <DataField>Product List Price</DataField>
+        </Field>
+        <Field Name="ProductModel">
+          <DataField>Product Model</DataField>
+        </Field>
+        <Field Name="ProductWeight">
+          <DataField>Product Weight</DataField>
+        </Field>
+        <Field Name="ProductStyle">
+          <DataField>Product Style</DataField>
+        </Field>
+        <Field Name="ProductStandardCost">
+          <DataField>Product Standard Cost</DataField>
+        </Field>
+        <Field Name="ProductLine">
+          <DataField>Product Line</DataField>
+        </Field>
+        <Field Name="ProductStatus">
+          <DataField>Product Status</DataField>
+        </Field>
+        <Field Name="ProductSafetyStockLevel">
+          <DataField>Product Safety Stock Level</DataField>
+        </Field>
+        <Field Name="ProductSize">
+          <DataField>Product Size</DataField>
+        </Field>
+        <Field Name="ProductSubcategory">
+          <DataField>Product Subcategory</DataField>
+        </Field>
+        <Field Name="ProductCategory">
+          <DataField>Product Category</DataField>
+        </Field>
+        <Field Name="ProductCategoryGroup">
+          <DataField>Product Category Group</DataField>
+        </Field>
+        <Field Name="ProductAlternateKey">
+          <DataField>Product Alternate Key</DataField>
+        </Field>
+        <Field Name="ProductDaysToManufactureGroup">
+          <DataField>Product Days To Manufacture Group</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="Department">
+      <Query>
+        <DataSourceName>PowerQuery</DataSourceName>
+        <CommandText>{"QueryName":"Department","MashupDocument":"section Section1;\r\nshared Department = let\r\n  Source = Sql.Database(\"jupiter\", \"AdventureWorksDW\"),\r\n  #\"Navigation 1\" = Source{[Schema = \"BI_Sales\", Item = \"vDim_Department\"]}[Data]\r\nin\r\n  #\"Navigation 1\";\r\n","ConnectionOverrides":[{"Path":"JUPITER;AdventureWorksDW","Kind":"SQL","Provider":"DmtsFabric","AuthenticationKind":null,"EnvironmentName":null,"ApiName":null,"ConnectionName":"{\"ClusterId\":\"2211cae3-f8e2-431f-b708-81baa2dd3a79\",\"DatasourceId\":\"6bf291ce-a371-4d2a-b699-640769940a01\"}","PrivacyGroup":"Organizational","CredentialDetails":{},"Audience":null,"ConnectionParameters":{}}],"GatewayObjectId":"2211cae3-f8e2-431f-b708-81baa2dd3a79","ParameterDefinitions":[]}</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="DepartmentGroupKey">
+          <DataField>DepartmentGroupKey</DataField>
+        </Field>
+        <Field Name="DepartmentGroup">
+          <DataField>Department Group</DataField>
+        </Field>
+        <Field Name="ParentGroup">
+          <DataField>Parent Group</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="FedBalanceSheet">
+      <Query>
+        <DataSourceName>PowerQuery</DataSourceName>
+        <CommandText>{"QueryName":"FedBalanceSheet","MashupDocument":"section Section1;\r\nshared FedBalanceSheet = let\r\n  Source = PowerBI.Dataflows([]),\r\n  #\"Navigation 1\" = Source{[workspaceId = \"45feff68-38d2-480c-9bb4-8d3558e9e4e6\"]}[Data],\r\n  #\"Navigation 2\" = #\"Navigation 1\"{[dataflowId = \"907df45f-223d-45aa-8e87-30520a1abc3c\"]}[Data],\r\n  #\"Navigation 3\" = #\"Navigation 2\"{[entity = \"azstg FedBalanceSheet\"]}[Data]\r\nin\r\n  #\"Navigation 3\";\r\n","ConnectionOverrides":[{"Path":"PowerBI","Kind":"PowerBI","Provider":"DmtsFabric","AuthenticationKind":null,"EnvironmentName":null,"ApiName":null,"ConnectionName":"{\"ClusterId\":\"2211cae3-f8e2-431f-b708-81baa2dd3a79\",\"DatasourceId\":\"185861a4-4d38-4208-bcdc-b204c5e86bdb\"}","PrivacyGroup":"Organizational","CredentialDetails":{},"Audience":null,"ConnectionParameters":{}}],"GatewayObjectId":"2211cae3-f8e2-431f-b708-81baa2dd3a79","ParameterDefinitions":[]}</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="date">
+          <DataField>date</DataField>
+        </Field>
+        <Field Name="value">
+          <DataField>value</DataField>
+        </Field>
+        <Field Name="units">
+          <DataField>units</DataField>
+        </Field>
+        <Field Name="DateRetrieved">
+          <DataField>DateRetrieved</DataField>
+        </Field>
+        <Field Name="Custom">
+          <DataField>Custom</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="SalesTerritory">
+      <Query>
+        <DataSourceName>PowerQuery</DataSourceName>
+        <CommandText>{"QueryName":"Sales Territory","MashupDocument":"section Section1;\r\nshared Product = let\r\n  Source = Sql.Database(\"JUPITER\", \"AdventureWorksDW\"),\r\n  #\"Navigation 1\" = Source{[Schema = \"BI_Sales\", Item = \"vDim_Product\"]}[Data]\r\nin\r\n  #\"Navigation 1\";\r\nshared Reseller = let\r\n  Source = Sql.Database(\"JUPITER\", \"AdventureWorksDW\"),\r\n  #\"Navigation 1\" = Source{[Schema = \"BI_Sales\", Item = \"vDim_Reseller\"]}[Data]\r\nin\r\n  #\"Navigation 1\";\r\nshared #\"Sales Territory\" = let\r\n  Source = Sql.Database(\"JUPITER\", \"AdventureWorksDW\"),\r\n  #\"Navigation 1\" = Source{[Schema = \"BI_Sales\", Item = \"vDim_SalesTerritory\"]}[Data]\r\nin\r\n  #\"Navigation 1\";\r\n","ConnectionOverrides":[{"Path":"JUPITER;AdventureWorksDW","Kind":"SQL","Provider":"DmtsFabric","AuthenticationKind":null,"EnvironmentName":null,"ApiName":null,"ConnectionName":"{\"ClusterId\":\"2211cae3-f8e2-431f-b708-81baa2dd3a79\",\"DatasourceId\":\"6bf291ce-a371-4d2a-b699-640769940a01\"}","PrivacyGroup":"Organizational","CredentialDetails":{},"Audience":null,"ConnectionParameters":{}}],"GatewayObjectId":"2211cae3-f8e2-431f-b708-81baa2dd3a79","ParameterDefinitions":[]}</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="SalesTerritoryKey">
+          <DataField>SalesTerritoryKey</DataField>
+        </Field>
+        <Field Name="SalesTerritoryGroup">
+          <DataField>Sales Territory Group</DataField>
+        </Field>
+        <Field Name="SalesTerritoryCountry">
+          <DataField>Sales Territory Country</DataField>
+        </Field>
+        <Field Name="SalesTerritoryRegion">
+          <DataField>Sales Territory Region</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="ReportTitle">
+            <rd:WatermarkTextbox>Title</rd:WatermarkTextbox>
+            <rd:DefaultName>ReportTitle</rd:DefaultName>
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value />
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>28pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Height>0.5in</Height>
+            <Width>5.5in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+        </ReportItems>
+        <Height>2.25in</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Body>
+      <Width>6in</Width>
+      <Page>
+        <PageFooter>
+          <Height>0.45in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="ExecutionTime">
+              <rd:DefaultName>ExecutionTime</rd:DefaultName>
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!ExecutionTime</Value>
+                      <Style />
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.2in</Top>
+              <Left>4in</Left>
+              <Height>0.25in</Height>
+              <Width>2in</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageFooter>
+        <LeftMargin>1in</LeftMargin>
+        <RightMargin>1in</RightMargin>
+        <TopMargin>1in</TopMargin>
+        <BottomMargin>1in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>4</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+</Report>

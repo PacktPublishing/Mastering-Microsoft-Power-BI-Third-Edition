@@ -1,0 +1,958 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily" xmlns:am="http://schemas.microsoft.com/sqlserver/reporting/authoringmetadata">
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0f0a1387-a408-4923-857e-499ad1ba0e8b</rd:ReportID>
+  <am:AuthoringMetadata>
+    <am:CreatedBy>
+      <am:Name>PBIRB</am:Name>
+      <am:Version>15.7.1819.28</am:Version>
+    </am:CreatedBy>
+    <am:UpdatedBy>
+      <am:Name>PBIRB</am:Name>
+      <am:Version>15.7.1819.28</am:Version>
+    </am:UpdatedBy>
+    <am:LastModifiedTimestamp>2026-07-26T19:23:45.1404475Z</am:LastModifiedTimestamp>
+  </am:AuthoringMetadata>
+  <df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="SalesMgmtPPU_SalesManagement">
+      <rd:SecurityType>None</rd:SecurityType>
+      <ConnectionProperties>
+        <DataProvider>PBIDATASET</DataProvider>
+        <ConnectString>Data Source=pbiazure://api.powerbi.com/;Identity Provider="https://login.microsoftonline.com/organizations, https://analysis.windows.net/powerbi/api, f0b72488-7082-488a-a7e8-eada97bd842d";Initial Catalog=sobe_wowvirtualserver-82204b37-ad3f-4068-856d-27ce083ade0b;Integrated Security=ClaimsToken</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>4ba5c955-0e80-47cc-a976-ad8f46276bc7</rd:DataSourceID>
+      <rd:PowerBIWorkspaceName>SalesMgmt-PPU</rd:PowerBIWorkspaceName>
+      <rd:PowerBIDatasetName>Sales Management</rd:PowerBIDatasetName>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="dsInternetSales">
+      <Query>
+        <DataSourceName>SalesMgmtPPU_SalesManagement</DataSourceName>
+        <QueryParameters>
+          <QueryParameter Name="pmYears">
+            <rd:UserDefined>true</rd:UserDefined>
+            <Value>=Parameters!pmYears.Value</Value>
+          </QueryParameter>
+          <QueryParameter Name="pmSalesGroups">
+            <rd:UserDefined>true</rd:UserDefined>
+            <Value>=Parameters!pmSalesGroups.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <CommandText>EVALUATE
+SUMMARIZECOLUMNS(
+'Internet Sales'[Sales Order Number],
+'Internet Sales'[Sales Order Line Number],
+'Product'[Product Alternate Key],
+'Product'[Product Name],
+'Customer'[Customer Name],
+'Date'[Date],
+RSCustomDaxFilter(@pmYears,EqualToCondition,[Date].[Year],Int64), 
+RSCustomDaxFilter(@pmSalesGroups,EqualToCondition,[Sales Territory].[Sales Group],String), 
+"OnlineSalesAmt", [Internet Sales Amt]
+)</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="SalesOrder">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Internet Sales[Sales Order Number]</DataField>
+        </Field>
+        <Field Name="SOLineNumber">
+          <rd:TypeName>System.Int64</rd:TypeName>
+          <DataField>Internet Sales[Sales Order Line Number]</DataField>
+        </Field>
+        <Field Name="ProductAltKey">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Product[Product Alternate Key]</DataField>
+        </Field>
+        <Field Name="ProductName">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Product[Product Name]</DataField>
+        </Field>
+        <Field Name="CustomerName">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Customer[Customer Name]</DataField>
+        </Field>
+        <Field Name="Date">
+          <rd:TypeName>System.DateTime</rd:TypeName>
+          <DataField>Date[Date]</DataField>
+        </Field>
+        <Field Name="SalesAmt">
+          <rd:TypeName>System.Object</rd:TypeName>
+          <DataField>[OnlineSalesAmt]</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsAvailableYears">
+      <Query>
+        <DataSourceName>SalesMgmtPPU_SalesManagement</DataSourceName>
+        <CommandText>//Available Years
+EVALUATE
+SUMMARIZECOLUMNS(
+	'Date'[Year],
+	"RowCount", COUNTROWS('Internet Sales')
+)</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Year">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Date[Year]</DataField>
+        </Field>
+        <Field Name="RowCount">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>[RowCount]</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsCurrentYear">
+      <Query>
+        <DataSourceName>SalesMgmtPPU_SalesManagement</DataSourceName>
+        <CommandText>EVALUATE
+ROW("Year",
+YEAR(TODAY()))</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="Year">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>[Year]</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+    <DataSet Name="dsAvailableSalesGroups">
+      <Query>
+        <DataSourceName>SalesMgmtPPU_SalesManagement</DataSourceName>
+        <CommandText>//Available and Default Sales Groups
+EVALUATE
+VALUES('Sales Territory'[Sales Group])</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="SalesGroup">
+          <rd:TypeName>System.String</rd:TypeName>
+          <DataField>Sales Territory[Sales Group]</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="Tablix1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.10417in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.83333in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.28125in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1in</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.78125in</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox11">
+                          <rd:DefaultName>Textbox11</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Customer Name</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <Color>White</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>Black</BackgroundColor>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox13">
+                          <rd:DefaultName>Textbox13</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Order Date</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <Color>White</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>Black</BackgroundColor>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox1">
+                          <rd:DefaultName>Textbox1</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Product Alt Key</Value>
+                                  <Style>
+                                    <Color>White</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>Black</BackgroundColor>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox9">
+                          <rd:DefaultName>Textbox9</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Product Name</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <Color>White</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>Black</BackgroundColor>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox3">
+                          <rd:DefaultName>Textbox3</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Sales Order</Value>
+                                  <Style>
+                                    <Color>White</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>Black</BackgroundColor>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox15">
+                          <rd:DefaultName>Textbox15</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Line Number</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <Color>White</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>Black</BackgroundColor>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox5">
+                          <rd:DefaultName>Textbox5</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>Sales Amt</Value>
+                                  <Style>
+                                    <Color>White</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>Black</BackgroundColor>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.25in</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="CustomerName">
+                          <rd:DefaultName>CustomerName</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!CustomerName.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>=IIF(RowNumber(Nothing) MOD 2 = 0,"White","LightGrey")</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Date">
+                          <rd:DefaultName>Date</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Date.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                    <Format>d</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>=IIF(RowNumber(Nothing) MOD 2 = 0,"White","LightGrey")</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="ProductAltKey">
+                          <rd:DefaultName>ProductAltKey</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!ProductAltKey.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>=IIF(RowNumber(Nothing) MOD 2 = 0,"White","LightGrey")</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="ProductName">
+                          <rd:DefaultName>ProductName</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!ProductName.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>=IIF(RowNumber(Nothing) MOD 2 = 0,"White","LightGrey")</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="SalesOrder">
+                          <rd:DefaultName>SalesOrder</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!SalesOrder.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>=IIF(RowNumber(Nothing) MOD 2 = 0,"White","LightGrey")</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="SOLineNumber">
+                          <rd:DefaultName>SOLineNumber</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!SOLineNumber.Value</Value>
+                                  <Style>
+                                    <FontFamily>Arial</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>=IIF(RowNumber(Nothing) MOD 2 = 0,"White","LightGrey")</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="SalesAmt">
+                          <rd:DefaultName>SalesAmt</rd:DefaultName>
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!SalesAmt.Value</Value>
+                                  <Style>
+                                    <Format>C0</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <Border>
+                              <Color>LightGrey</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <BackgroundColor>=IIF(RowNumber(Nothing) MOD 2 = 0,"White","LightGrey")</BackgroundColor>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                </TablixMember>
+                <TablixMember>
+                  <Group Name="Details" />
+                  <SortExpressions>
+                    <SortExpression>
+                      <Value>=Fields!Date.Value</Value>
+                      <Direction>Descending</Direction>
+                    </SortExpression>
+                    <SortExpression>
+                      <Value>=Fields!SalesOrder.Value</Value>
+                      <Direction>Descending</Direction>
+                    </SortExpression>
+                  </SortExpressions>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>dsInternetSales</DataSetName>
+            <Top>0.17583in</Top>
+            <Left>0.1in</Left>
+            <Height>0.5in</Height>
+            <Width>7in</Width>
+            <Visibility>
+              <Hidden>=IIF(Parameters!pmReportInfo.Value=True,True,False)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Tablix>
+          <Textbox Name="InfoTextBox">
+            <CanGrow>true</CanGrow>
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Additional info</Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.17583in</Top>
+            <Left>7.23833in</Left>
+            <Height>1.03125in</Height>
+            <Width>1.76042in</Width>
+            <ZIndex>1</ZIndex>
+            <Visibility>
+              <Hidden>=IIF(Parameters!pmReportInfo.Value=True,False,True)</Hidden>
+            </Visibility>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+          </Textbox>
+        </ReportItems>
+        <Height>2.25in</Height>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Body>
+      <Width>9.76042in</Width>
+      <Page>
+        <PageHeader>
+          <Height>1in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Image Name="Image1">
+              <Source>Embedded</Source>
+              <Value>AdWorks</Value>
+              <Sizing>FitProportional</Sizing>
+              <Top>0.47222in</Top>
+              <Left>5.48958in</Left>
+              <Height>0.51389in</Height>
+              <Width>1.51042in</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Image>
+            <Textbox Name="ReportTitle">
+              <rd:WatermarkTextbox>Title</rd:WatermarkTextbox>
+              <rd:DefaultName>ReportTitle</rd:DefaultName>
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>Online Sales Order Detail</Value>
+                      <Style>
+                        <FontFamily>Segoe UI Light</FontFamily>
+                        <FontSize>28pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.48611in</Top>
+              <Left>0.1in</Left>
+              <Height>0.5in</Height>
+              <Width>4.34375in</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageHeader>
+        <PageFooter>
+          <Height>0.45in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="ExecutionTime">
+              <rd:DefaultName>ExecutionTime</rd:DefaultName>
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!ExecutionTime</Value>
+                      <Style />
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.2in</Top>
+              <Left>4in</Left>
+              <Height>0.25in</Height>
+              <Width>2in</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageFooter>
+        <LeftMargin>0.5in</LeftMargin>
+        <RightMargin>0.5in</RightMargin>
+        <TopMargin>0.5in</TopMargin>
+        <BottomMargin>0.5in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="pmYears">
+      <DataType>Integer</DataType>
+      <DefaultValue>
+        <DataSetReference>
+          <DataSetName>dsCurrentYear</DataSetName>
+          <ValueField>Year</ValueField>
+        </DataSetReference>
+      </DefaultValue>
+      <Prompt>Year</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>dsAvailableYears</DataSetName>
+          <ValueField>Year</ValueField>
+          <LabelField>Year</LabelField>
+        </DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
+      <cl:ComponentMetadata>
+        <cl:HideUpdateNotifications>true</cl:HideUpdateNotifications>
+      </cl:ComponentMetadata>
+    </ReportParameter>
+    <ReportParameter Name="pmSalesGroups">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <DataSetReference>
+          <DataSetName>dsAvailableSalesGroups</DataSetName>
+          <ValueField>SalesGroup</ValueField>
+        </DataSetReference>
+      </DefaultValue>
+      <Prompt>Sales Groups</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>dsAvailableSalesGroups</DataSetName>
+          <ValueField>SalesGroup</ValueField>
+          <LabelField>SalesGroup</LabelField>
+        </DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
+      <cl:ComponentMetadata>
+        <cl:HideUpdateNotifications>true</cl:HideUpdateNotifications>
+      </cl:ComponentMetadata>
+    </ReportParameter>
+    <ReportParameter Name="pmReportInfo">
+      <DataType>Boolean</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>false</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Include Info Box</Prompt>
+      <cl:ComponentMetadata>
+        <cl:HideUpdateNotifications>true</cl:HideUpdateNotifications>
+      </cl:ComponentMetadata>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>2</NumberOfColumns>
+      <NumberOfRows>2</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>pmYears</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>1</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>pmSalesGroups</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>1</RowIndex>
+          <ParameterName>pmReportInfo</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <EmbeddedImages>
+    <EmbeddedImage Name="AdWorks">
+      <MIMEType>image/jpeg</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+</Report>
